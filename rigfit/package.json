@@ -1,0 +1,21 @@
+{
+  "name": "rigfit",
+  "version": "1.0.0",
+  "description": "Interactive PC builder with compatibility checks, live store prices and quotations",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js",
+    "show-db": "node src/show-db.js",
+    "check-stores": "node src/check-stores.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.22.3",
+    "node-html-parser": "^6.1.13"
+  }
+}

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RigFit PC builder</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/css/style.css">
+<script type="module" src="/js/build.js"></script>
+</head>
+<body class="build">
+<header class="top">
+  <a class="brand" href="/">RigFit</a>
+  <nav aria-label="Main">
+    <a href="/" aria-current="page">Build</a>
+    <a href="/prices.html">Prices</a>
+    <a href="/saved.html">Saved</a>
+  </nav>
+  <label class="market">Shop in <select id="market"></select></label>
+</header>
+<main>
+  <section class="mat" aria-label="Your PC">
+    <div class="matin">
+      <div class="left">
+        <h1>Build a PC that fits together</h1>
+        <p class="hint">Click any part of the drawing to choose or change it. Everything is drawn to scale on 50 mm squares.</p>
+        <svg id="bench" role="group" aria-label="PC drawn to scale" viewBox="0 0 560 560"></svg>
+      </div>
+      <div class="right">
+        <div class="namerow">
+          <label for="name">Build name</label>
+          <input id="name" maxlength="60" autocomplete="off">
+          <button type="button" id="new" class="plain">Start empty</button>
+        </div>
+        <div class="starters"><span>Start from</span><div id="presets"></div></div>
+        <p class="status"><span id="saved" role="status"></span> <span id="undo"></span></p>
+        <ul id="list" class="list"></ul>
+      </div>
+    </div>
+  </section>
+  <section class="results">
+    <div>
+      <h2>Compatibility</h2>
+      <ul id="checks" class="checks"></ul>
+    </div>
+    <div>
+      <h2>Room to spare</h2>
+      <dl id="gauges" class="gauges"></dl>
+    </div>
+  </section>
+</main>
+<div class="bar-bottom">
+  <div id="verdict" class="verdict" role="status">Loading parts…</div>
+  <div class="sum"><strong id="total"></strong><small id="totalnote"></small></div>
+  <button type="button" id="next" class="go" disabled>Compare store prices</button>
+</div>
+<dialog id="picker" aria-labelledby="pickertitle">
+  <div class="pickerhead">
+    <h2 id="pickertitle">Choose a part</h2>
+    <button type="button" id="closepicker" class="plain">Close</button>
+    <input id="search" type="search" placeholder="Search, for example RTX 5070" aria-label="Search parts">
+    <div class="filters">
+      <select id="brand" aria-label="Brand"></select>
+      <select id="sort" aria-label="Sort by"><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
+      <label class="tick"><input id="fitsonly" type="checkbox" checked> Only parts that fit</label>
+    </div>
+  </div>
+  <ul id="options"></ul>
+</dialog>
+</body>
+</html>

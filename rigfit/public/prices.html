@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RigFit store prices</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/css/style.css">
+<script type="module" src="/js/prices.js"></script>
+</head>
+<body class="prices">
+<header class="top">
+  <a class="brand" href="/"><img src="/icon.svg" alt="" width="30" height="30">RigFit</a>
+  <nav aria-label="Main">
+    <a href="/">Build</a>
+    <a href="/prices.html" aria-current="page">Prices</a>
+    <a href="/saved.html">Saved</a>
+    <a href="/database.html">Database</a>
+  </nav>
+  <a id="back" class="market" href="/">Back to the build</a>
+</header>
+<main class="page">
+  <h1 id="title">Prices</h1>
+  <section class="plan">
+    <div class="basket">
+      <h2 id="baskethead">Best basket</h2>
+      <p id="basket" class="big"></p>
+      <p id="basketnote"></p>
+      <button type="button" id="makequote" class="go" disabled>Make a quotation</button>
+      <p id="blocked" class="error"></p>
+    </div>
+    <div class="buy">
+      <h2>Where to buy each part</h2>
+      <ul id="where" class="where"></ul>
+      <p id="single"></p>
+    </div>
+  </section>
+  <section>
+    <div class="rowhead">
+      <h2>Market price list</h2>
+      <button type="button" id="refresh" class="plain">Check prices again</button>
+    </div>
+    <p class="progress"><span id="progress" role="status"></span> <progress id="meter" hidden></progress></p>
+    <p class="hint">Click a price to buy that part from that store instead. If a store has no price here, look it up with Search and type it in.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Prices by store"><table id="matrix" class="matrix"></table></div>
+  </section>
+</main>
+<dialog id="typeform" class="small" aria-labelledby="ttitle">
+  <form method="dialog">
+    <h2 id="ttitle">Type a store price</h2>
+    <p id="typewhat"></p>
+    <p><a id="typelink" target="_blank" rel="noopener noreferrer">Open the store's search page</a>, find the part, then type its price here.</p>
+    <label>Price <input id="typeprice" name="price" type="number" min="1" step="1" required inputmode="numeric"></label>
+    <p id="typeerror" class="error" role="alert"></p>
+    <div class="actions"><button type="button" id="canceltype" class="plain">Cancel</button><button type="submit" class="go">Save price</button></div>
+  </form>
+</dialog>
+<dialog id="quoteform" class="small" aria-labelledby="qtitle">
+  <form method="dialog">
+    <h2 id="qtitle">Make a quotation</h2>
+    <label>Customer name <input name="name" required maxlength="80" autocomplete="name"></label>
+    <label>Phone (optional) <input name="phone" type="tel" maxlength="30" autocomplete="tel"></label>
+    <label>Email (optional) <input name="email" type="email" maxlength="120" autocomplete="email"></label>
+    <label>Assembly or service charge <input name="service" type="number" min="0" step="1" value="0" inputmode="numeric"></label>
+    <p id="quoteerror" class="error" role="alert"></p>
+    <div class="actions"><button type="button" id="cancelquote" class="plain">Cancel</button><button type="submit" class="go">Make quotation</button></div>
+  </form>
+</dialog>
+</body>
+</html>

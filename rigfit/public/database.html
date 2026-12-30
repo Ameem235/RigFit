@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RigFit database</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/css/style.css">
+<script type="module" src="/js/database.js"></script>
+</head>
+<body class="dbpage">
+<header class="top">
+  <a class="brand" href="/"><img src="/icon.svg" alt="" width="30" height="30">RigFit</a>
+  <nav aria-label="Main">
+    <a href="/">Build</a>
+    <a href="/prices.html">Prices</a>
+    <a href="/saved.html">Saved</a>
+    <a href="/database.html" aria-current="page">Database</a>
+  </nav>
+  <label class="market switch"><input type="checkbox" id="auto" checked> <span id="live" class="livepill"><i aria-hidden="true"></i>Live</span></label>
+</header>
+<main class="page wide">
+  <div class="dbhead">
+    <div>
+      <p class="eyebrow">SQLite database</p>
+      <h1>Everything RigFit has stored</h1>
+      <p class="hint">Every build, price, quotation and setting is kept in <code id="dbfile">data/rigfit.db</code>. New rows appear here as soon as they are saved.</p>
+    </div>
+    <dl id="dbmeta" class="dbmeta"></dl>
+  </div>
+
+  <section id="stats" class="stats" aria-label="Totals"></section>
+
+  <div class="tabs" role="tablist" aria-label="Views">
+    <button type="button" role="tab" id="tab-tables" aria-controls="panel-tables" aria-selected="true">Tables</button>
+    <button type="button" role="tab" id="tab-activity" aria-controls="panel-activity" aria-selected="false">Activity <span id="newact" class="badge" hidden></span></button>
+    <button type="button" role="tab" id="tab-structure" aria-controls="panel-structure" aria-selected="false">Structure</button>
+    <button type="button" role="tab" id="tab-sql" aria-controls="panel-sql" aria-selected="false">SQL query</button>
+  </div>
+
+  <section id="panel-tables" role="tabpanel" aria-labelledby="tab-tables" class="dbgrid">
+    <nav id="tablelist" class="tablelist" aria-label="Tables"></nav>
+    <div class="viewer card">
+      <div class="viewhead">
+        <div>
+          <h2 id="tname">Table</h2>
+          <p id="tabout" class="hint"></p>
+        </div>
+        <a id="csv" class="plain" href="#" download>Download CSV</a>
+      </div>
+      <ul id="tcols" class="colchips" aria-label="Columns"></ul>
+      <div class="toolbar">
+        <input id="filter" type="search" placeholder="Search every column" aria-label="Search this table">
+        <select id="pagesize" aria-label="Rows per page"><option>25</option><option selected>50</option><option>100</option><option>200</option></select>
+      </div>
+      <div class="gridwrap" tabindex="0" role="region" aria-label="Rows"><table id="grid" class="datagrid"></table></div>
+      <div class="pager">
+        <span id="range" role="status"></span>
+        <span><button type="button" id="prev" class="plain">← Newer</button> <button type="button" id="nextpage" class="plain">Older →</button></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="panel-activity" role="tabpanel" aria-labelledby="tab-activity" hidden>
+    <div class="card">
+      <h2>What changed</h2>
+      <p class="hint">Saved from the <code>activity</code> table. Quick edits to the same build are merged into one line.</p>
+      <ol id="feed" class="feed"></ol>
+    </div>
+  </section>
+
+  <section id="panel-structure" role="tabpanel" aria-labelledby="tab-structure" hidden>
+    <p class="hint">Each box is a table. Lines join a column to the table it points to. Click a box to open its rows.</p>
+    <div id="erd" class="erd"></div>
+  </section>
+
+  <section id="panel-sql" role="tabpanel" aria-labelledby="tab-sql" hidden>
+    <div class="card">
+      <h2>Ask the database</h2>
+      <p class="hint">Read-only: SELECT, WITH, PRAGMA and EXPLAIN work, nothing can be changed or deleted. Press Ctrl+Enter to run.</p>
+      <div id="examples" class="examples"></div>
+      <textarea id="sql" spellcheck="false" rows="6" aria-label="SQL query">SELECT b.name, b.market, COUNT(i.slot) AS parts, b.updated_at
+FROM builds b LEFT JOIN build_items i ON i.build_id = b.id
+GROUP BY b.id ORDER BY b.updated_at DESC</textarea>
+      <div class="actions left"><button type="button" id="run" class="go">Run query</button><span id="sqlmeta" role="status"></span></div>
+      <p id="sqlerror" class="error" role="alert"></p>
+      <div class="gridwrap" tabindex="0" role="region" aria-label="Query result"><table id="sqlgrid" class="datagrid"></table></div>
+    </div>
+  </section>
+</main>
+
+<dialog id="rowdlg" aria-labelledby="rowtitle">
+  <div class="drawerhead">
+    <h2 id="rowtitle">Row</h2>
+    <button type="button" id="closerow" class="plain">Close</button>
+  </div>
+  <dl id="rowfields" class="rowfields"></dl>
+</dialog>
+</body>
+</html>
